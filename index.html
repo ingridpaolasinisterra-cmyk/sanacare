@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SanaCare — Tu herida, nuestro compromiso</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --teal-dark: #0d5c63;
+    --teal-mid: #1a8a8a;
+    --teal-light: #2eb8b8;
+    --teal-glow: #4dd4d4;
+    --navy: #0a2342;
+    --navy-light: #1a3a5c;
+    --white: #ffffff;
+    --cream: #f4fafa;
+    --gray: #6b7280;
+    --light-gray: #e8f4f4;
+    --gold: #c9a84c;
+    --shadow: 0 20px 60px rgba(13,92,99,0.15);
+    --shadow-sm: 0 4px 20px rgba(13,92,99,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(13,92,99,0.1);
+    padding: 14px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 2px 20px rgba(13,92,99,0.08);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; }
+  .nav-logo-icon {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--teal-dark), var(--teal-light));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .nav-brand { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--navy); font-weight: 700; }
+  .nav-brand span { color: var(--teal-mid); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--navy); font-size: 0.9rem;
+    font-weight: 500; letter-spacing: 0.02em;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 2px; background: var(--teal-mid);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--teal-mid); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--teal-dark), var(--teal-mid));
+    color: white; padding: 10px 24px; border-radius: 50px;
+    text-decoration: none; font-weight: 600; font-size: 0.9rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 15px rgba(26,138,138,0.4);
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(26,138,138,0.5); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #ffffff 0%, #e8f7f7 40%, #c8eeee 100%);
+    display: flex; align-items: center;
+    padding: 120px 5% 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(46,184,184,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -150px; left: -150px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(13,92,99,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(13,92,99,0.08); border: 1px solid rgba(13,92,99,0.2);
+    color: var(--teal-dark); padding: 6px 16px; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 20px;
+    animation: fadeUp 0.8s ease forwards;
+  }
+  .hero-badge::before { content: '🩹'; }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 4vw, 3.8rem);
+    line-height: 1.15; color: var(--navy);
+    margin-bottom: 12px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero-title .accent { color: var(--teal-mid); }
+  .hero-tagline {
+    font-size: 1rem; color: var(--teal-dark); font-style: italic;
+    font-weight: 500; margin-bottom: 20px; letter-spacing: 0.02em;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero-desc {
+    font-size: 1.05rem; color: var(--gray); line-height: 1.75;
+    margin-bottom: 36px; max-width: 480px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--teal-dark), var(--teal-mid));
+    color: white; padding: 14px 32px; border-radius: 50px;
+    text-decoration: none; font-weight: 600; font-size: 1rem;
+    box-shadow: 0 6px 20px rgba(26,138,138,0.45);
+    transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(26,138,138,0.55); }
+  .btn-secondary {
+    border: 2px solid var(--teal-dark); color: var(--teal-dark);
+    padding: 14px 32px; border-radius: 50px;
+    text-decoration: none; font-weight: 600; font-size: 1rem;
+    transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-secondary:hover { background: var(--teal-dark); color: white; }
+
+  /* Hero Visual */
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-card-stack { position: relative; width: 360px; height: 400px; }
+  .hero-card {
+    position: absolute; background: white; border-radius: 24px;
+    box-shadow: var(--shadow); padding: 28px;
+    border: 1px solid rgba(13,92,99,0.08);
+  }
+  .hero-card-main {
+    width: 320px; top: 40px; left: 20px;
+    background: linear-gradient(145deg, #ffffff, #e8f7f7);
+  }
+  .hero-card-float {
+    width: 220px; top: 0; right: 0;
+    background: linear-gradient(135deg, var(--teal-dark), var(--teal-mid));
+    color: white;
+    animation: float 3s ease-in-out infinite;
+  }
+  .hero-card-bottom {
+    width: 240px; bottom: 0; left: 0;
+    background: white;
+    animation: float 3s 1.5s ease-in-out infinite;
+  }
+  .card-icon { font-size: 2.4rem; margin-bottom: 12px; }
+  .card-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.7; margin-bottom: 4px; }
+  .card-value { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; }
+  .card-sub { font-size: 0.82rem; opacity: 0.75; margin-top: 4px; }
+  .stat-row { display: flex; gap: 20px; margin-top: 14px; }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--teal-dark); }
+  .stat-lbl { font-size: 0.72rem; color: var(--gray); margin-top: 2px; }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 90px 5%; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    display: inline-block; color: var(--teal-mid); font-weight: 700;
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem); color: var(--navy);
+    line-height: 1.2; margin-bottom: 18px;
+  }
+  .section-subtitle { color: var(--gray); font-size: 1.05rem; line-height: 1.7; max-width: 600px; }
+
+  /* ─── VALUES ─── */
+  .values { background: var(--cream); }
+  .values-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    margin-top: 56px;
+  }
+  .value-card {
+    background: white; border-radius: 20px; padding: 36px 28px;
+    box-shadow: var(--shadow-sm); border: 1px solid rgba(13,92,99,0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .value-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--teal-dark), var(--teal-light));
+  }
+  .value-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .value-icon {
+    width: 60px; height: 60px; border-radius: 16px;
+    background: linear-gradient(135deg, rgba(13,92,99,0.08), rgba(46,184,184,0.15));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; margin-bottom: 20px;
+  }
+  .value-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--navy); margin-bottom: 12px; font-weight: 700; }
+  .value-desc { color: var(--gray); font-size: 0.92rem; line-height: 1.7; }
+
+  /* ─── SERVICES ─── */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+    margin-top: 56px;
+  }
+  .service-item {
+    display: flex; gap: 18px; padding: 24px;
+    background: var(--cream); border-radius: 16px;
+    border: 1px solid rgba(13,92,99,0.08);
+    transition: background 0.3s, transform 0.3s;
+  }
+  .service-item:hover { background: white; box-shadow: var(--shadow-sm); transform: translateX(4px); }
+  .service-icon {
+    width: 52px; height: 52px; min-width: 52px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--teal-dark), var(--teal-light));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; color: white;
+  }
+  .service-content h4 { font-weight: 700; color: var(--navy); margin-bottom: 6px; font-size: 1rem; }
+  .service-content p { color: var(--gray); font-size: 0.88rem; line-height: 1.6; }
+
+  /* ─── PLANS ─── */
+  .plans { background: linear-gradient(180deg, #f0fafa 0%, #ffffff 100%); }
+  .plans-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    margin-top: 56px; align-items: start;
+  }
+  .plan-card {
+    border-radius: 24px; overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 2px solid rgba(13,92,99,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    background: white;
+    position: relative;
+  }
+  .plan-card:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+  .plan-card.featured {
+    border-color: var(--teal-mid);
+    transform: scale(1.03);
+  }
+  .plan-card.featured:hover { transform: scale(1.03) translateY(-8px); }
+  .plan-badge {
+    position: absolute; top: 16px; right: 16px;
+    background: var(--gold); color: white; font-size: 0.7rem;
+    font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 50px;
+  }
+  .plan-header {
+    padding: 32px 28px 24px;
+    background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal-mid) 100%);
+    color: white;
+  }
+  .plan-card:not(.featured) .plan-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  }
+  .plan-tier { font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.75; margin-bottom: 8px; }
+  .plan-name { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 16px; }
+  .plan-price-container { display: flex; align-items: baseline; gap: 6px; }
+  .plan-price { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 900; }
+  .plan-period { font-size: 0.85rem; opacity: 0.8; }
+  .plan-body { padding: 28px; }
+  .plan-desc { color: var(--gray); font-size: 0.88rem; line-height: 1.6; margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--light-gray); }
+  .plan-features { list-style: none; margin-bottom: 28px; }
+  .plan-features li {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 7px 0; color: var(--navy); font-size: 0.88rem; line-height: 1.5;
+    border-bottom: 1px solid rgba(13,92,99,0.05);
+  }
+  .plan-features li:last-child { border-bottom: none; }
+  .check {
+    min-width: 20px; height: 20px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal-dark), var(--teal-light));
+    color: white; display: flex; align-items: center; justify-content: center;
+    font-size: 0.65rem; font-weight: 700; margin-top: 2px;
+  }
+  .plan-cta {
+    display: block; text-align: center;
+    background: linear-gradient(135deg, var(--teal-dark), var(--teal-mid));
+    color: white; padding: 14px; border-radius: 14px;
+    text-decoration: none; font-weight: 700; font-size: 0.95rem;
+    transition: all 0.3s; box-shadow: 0 4px 15px rgba(26,138,138,0.3);
+  }
+  .plan-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(26,138,138,0.45); }
+  .plan-card:not(.featured) .plan-cta {
+    background: white; color: var(--teal-dark);
+    border: 2px solid var(--teal-dark);
+    box-shadow: none;
+  }
+  .plan-card:not(.featured) .plan-cta:hover { background: var(--teal-dark); color: white; }
+
+  /* ─── QR SECTION ─── */
+  .qr-section {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--teal-dark) 100%);
+    color: white;
+  }
+  .qr-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr auto; gap: 80px; align-items: center;
+  }
+  .qr-title { font-family: 'Playfair Display', serif; font-size: 2.4rem; margin-bottom: 16px; }
+  .qr-desc { opacity: 0.8; font-size: 1.05rem; line-height: 1.7; max-width: 480px; margin-bottom: 32px; }
+  .qr-features { display: flex; gap: 32px; flex-wrap: wrap; }
+  .qr-feat { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; }
+  .qr-feat-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center;
+  }
+  .qr-box {
+    background: white; border-radius: 24px; padding: 28px;
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    min-width: 240px;
+  }
+  .qr-box-label {
+    color: var(--navy); font-weight: 700; font-size: 0.85rem;
+    text-align: center; letter-spacing: 0.05em;
+  }
+  .qr-box-sub { color: var(--gray); font-size: 0.78rem; text-align: center; }
+  #qrcode { border-radius: 8px; overflow: hidden; }
+
+  /* ─── CANVAS SECTION ─── */
+  .canvas-section { background: var(--cream); }
+  .canvas-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px; margin-top: 48px;
+    border-radius: 16px; overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .canvas-cell {
+    background: white; padding: 20px 16px;
+    border: 1px solid rgba(13,92,99,0.08);
+  }
+  .canvas-cell.span2 { grid-column: span 2; }
+  .canvas-cell.dark {
+    background: linear-gradient(135deg, var(--teal-dark), var(--teal-mid));
+    color: white;
+  }
+  .canvas-cell.navy {
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    color: white;
+  }
+  .canvas-cell h5 {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em;
+    font-weight: 700; color: var(--teal-mid); margin-bottom: 10px;
+  }
+  .canvas-cell.dark h5, .canvas-cell.navy h5 { color: rgba(255,255,255,0.7); }
+  .canvas-cell p { font-size: 0.8rem; line-height: 1.6; color: var(--gray); }
+  .canvas-cell.dark p, .canvas-cell.navy p { color: rgba(255,255,255,0.85); }
+  .canvas-cell ul { list-style: none; }
+  .canvas-cell ul li {
+    font-size: 0.78rem; color: var(--gray); padding: 3px 0;
+    padding-left: 14px; position: relative; line-height: 1.5;
+  }
+  .canvas-cell ul li::before { content: '•'; position: absolute; left: 0; color: var(--teal-mid); }
+  .canvas-cell.dark ul li, .canvas-cell.navy ul li { color: rgba(255,255,255,0.85); }
+  .canvas-cell.dark ul li::before, .canvas-cell.navy ul li::before { color: var(--teal-glow); }
+
+  /* ─── CONTACT ─── */
+  .contact { background: white; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 56px; align-items: start; }
+  .contact-info { display: flex; flex-direction: column; gap: 20px; }
+  .contact-item {
+    display: flex; gap: 16px; align-items: flex-start; padding: 20px;
+    background: var(--cream); border-radius: 16px;
+    border: 1px solid rgba(13,92,99,0.08);
+  }
+  .contact-icon {
+    width: 48px; height: 48px; min-width: 48px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--teal-dark), var(--teal-mid));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .contact-item h4 { color: var(--navy); font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+  .contact-item p { color: var(--gray); font-size: 0.88rem; }
+  .contact-form {
+    background: var(--cream); border-radius: 24px; padding: 36px;
+    border: 1px solid rgba(13,92,99,0.08);
+  }
+  .form-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--navy); margin-bottom: 24px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 12px 16px; border-radius: 12px;
+    border: 2px solid rgba(13,92,99,0.12); background: white;
+    font-family: 'DM Sans', sans-serif; font-size: 0.92rem; color: var(--navy);
+    outline: none; transition: border-color 0.3s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--teal-mid);
+  }
+  .form-group textarea { height: 100px; resize: vertical; }
+  .form-submit {
+    width: 100%; padding: 14px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, var(--teal-dark), var(--teal-mid));
+    color: white; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 700;
+    border-radius: 14px; box-shadow: 0 4px 15px rgba(26,138,138,0.35);
+    transition: all 0.3s;
+  }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(26,138,138,0.5); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.7); padding: 60px 5% 30px;
+  }
+  .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+  .footer-brand { }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: white; font-weight: 700; margin-bottom: 12px; }
+  .footer-logo span { color: var(--teal-light); }
+  .footer-desc { font-size: 0.88rem; line-height: 1.7; max-width: 280px; margin-bottom: 20px; }
+  .footer-col h4 { color: white; font-weight: 700; margin-bottom: 16px; font-size: 0.95rem; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.88rem; transition: color 0.3s; }
+  .footer-col ul li a:hover { color: var(--teal-light); }
+  .footer-bottom {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.82rem;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* ─── SCROLL FADE ─── */
+  .fade-in {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── STICKY WHATSAPP ─── */
+  .wa-btn {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: #25d366; display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+    text-decoration: none; transition: transform 0.3s, box-shadow 0.3s;
+    animation: pulse-wa 2s infinite;
+  }
+  .wa-btn:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37,211,102,0.65); }
+  @keyframes pulse-wa {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
+    50% { box-shadow: 0 4px 35px rgba(37,211,102,0.8); }
+  }
+
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .values-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .plans-grid { grid-template-columns: 1fr; }
+    .plan-card.featured { transform: none; }
+    .qr-inner { grid-template-columns: 1fr; text-align: center; }
+    .qr-box { margin: 0 auto; }
+    .canvas-grid { grid-template-columns: 1fr; }
+    .canvas-cell.span2 { grid-column: span 1; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">🩹</div>
+    <div class="nav-brand">Sana<span>Care</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#planes">Planes</a></li>
+    <li><a href="#canvas">Modelo</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#contacto" class="nav-cta">Agenda tu Consulta</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">Clínica Especializada en Heridas</div>
+      <h1 class="hero-title">
+        Tu herida,<br><span class="accent">nuestro compromiso</span>
+      </h1>
+      <p class="hero-tagline">— EN EL CUIDADO DE HERIDAS —</p>
+      <p class="hero-desc">
+        SanaCare es la primera clínica especializada en el seguimiento y tratamiento de heridas quirúrgicas y crónicas del suroccidente colombiano. Tecnología, enfermería avanzada y atención humanizada, siempre a tu lado.
+      </p>
+      <div class="hero-actions">
+        <a href="#planes" class="btn-primary">📋 Ver Planes de Atención</a>
+        <a href="#contacto" class="btn-secondary">💬 Contactar</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-stack">
+        <div class="hero-card hero-card-float">
+          <div class="card-icon">🩺</div>
+          <div class="card-label">Tecnología</div>
+          <div class="card-value">App Móvil</div>
+          <div class="card-sub">Monitoreo remoto 24/7</div>
+        </div>
+        <div class="hero-card hero-card-main">
+          <div class="card-icon">❤️‍🩹</div>
+          <div class="card-label">Atención especializada</div>
+          <div class="card-value" style="color:var(--navy); font-size:1.2rem;">Curaciones avanzadas con seguimiento continuo</div>
+          <div class="stat-row">
+            <div class="stat"><div class="stat-num">3</div><div class="stat-lbl">Planes</div></div>
+            <div class="stat"><div class="stat-num">24/7</div><div class="stat-lbl">Soporte</div></div>
+            <div class="stat"><div class="stat-num">100%</div><div class="stat-lbl">Especialistas</div></div>
+          </div>
+        </div>
+        <div class="hero-card hero-card-bottom">
+          <div class="card-label">Cobertura</div>
+          <div class="card-value" style="color:var(--teal-dark); font-size:1.2rem;">EPS & Particular</div>
+          <div class="card-sub" style="color:var(--gray);">📍 Suroccidente colombiano</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALORES -->
+<section class="values" id="nosotros">
+  <div class="section-inner">
+    <div class="fade-in">
+      <span class="section-label">¿Quiénes somos?</span>
+      <h2 class="section-title">Cuidamos. Guiamos.<br>Acompañamos.</h2>
+      <p class="section-subtitle">Somos un equipo de enfermeras especialistas comprometidas con la recuperación total de cada paciente, integrando tecnología innovadora y atención humanizada.</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card fade-in">
+        <div class="value-icon">❤️</div>
+        <div class="value-title">Misión</div>
+        <div class="value-desc">Brindar atención integral, oportuna y humanizada en el cuidado de heridas quirúrgicas y crónicas, acompañando a cada paciente desde el alta hospitalaria hasta su recuperación plena, sin sobrecargar la red hospitalaria.</div>
+      </div>
+      <div class="value-card fade-in">
+        <div class="value-icon">🔭</div>
+        <div class="value-title">Visión</div>
+        <div class="value-desc">Para el año 2030, SanaCare será la clínica de referencia en el manejo especializado de heridas en el suroccidente colombiano, reconocida por su modelo de atención innovador que integra tecnología y enfermería avanzada.</div>
+      </div>
+      <div class="value-card fade-in">
+        <div class="value-icon">⭐</div>
+        <div class="value-title">Valores</div>
+        <div class="value-desc">Excelencia clínica, calidez humana, innovación tecnológica, transparencia y responsabilidad social. Cada decisión que tomamos está guiada por el bienestar integral de nuestros pacientes.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="section-inner">
+    <div class="fade-in">
+      <span class="section-label">Nuestros servicios</span>
+      <h2 class="section-title">Atención especializada<br>de alto nivel</h2>
+      <p class="section-subtitle">Ofrecemos un ecosistema completo de servicios para el manejo especializado de heridas, apoyado en tecnología de vanguardia y un equipo clínico altamente capacitado.</p>
+    </div>
+    <div class="services-grid fade-in">
+      <div class="service-item">
+        <div class="service-icon">🩹</div>
+        <div class="service-content">
+          <h4>Valoración y curación especializada</h4>
+          <p>Diagnóstico individualizado y tratamiento de heridas quirúrgicas, crónicas y de difícil manejo con apósitos bioactivos.</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">📱</div>
+        <div class="service-content">
+          <h4>Monitoreo remoto digital</h4>
+          <p>App móvil con análisis de imagen: el paciente fotografía su herida y el sistema identifica el estado con alerta inmediata al equipo.</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">🔄</div>
+        <div class="service-content">
+          <h4>Seguimiento continuo de cicatrización</h4>
+          <p>Registro del historial de curaciones, generación de alertas e indicaciones personalizadas en tiempo real.</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">📚</div>
+        <div class="service-content">
+          <h4>Educación al paciente y familia</h4>
+          <p>Orientación sobre autocuidado, signos de alarma y manejo de la herida en casa con recursos educativos digitales.</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">🏠</div>
+        <div class="service-content">
+          <h4>Visitas domiciliarias</h4>
+          <p>Atención especializada en el hogar para pacientes con movilidad reducida o con requerimientos de cuidado intensivo.</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">🤝</div>
+        <div class="service-content">
+          <h4>Convenios con EPS y medicina prepagada</h4>
+          <p>Coordinación con EPS, IPS y hospitales para referenciación y facturación bajo tarifario SOAT vigente.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANES -->
+<section class="plans" id="planes">
+  <div class="section-inner">
+    <div class="fade-in" style="text-align:center;">
+      <span class="section-label">Planes de atención</span>
+      <h2 class="section-title">Elige el plan que se adapta<br>a tus necesidades</h2>
+      <p class="section-subtitle" style="margin:0 auto;">Diseñados para garantizar la mejor atención en cada etapa de tu recuperación.</p>
+    </div>
+    <div class="plans-grid fade-in">
+
+      <!-- PLAN BÁSICO -->
+      <div class="plan-card">
+        <div class="plan-header">
+          <div class="plan-tier">Plan 01</div>
+          <div class="plan-name">Plan Básico SanaCare</div>
+          <div class="plan-price-container">
+            <div class="plan-price">$700.000</div>
+            <div class="plan-period">/ semana</div>
+          </div>
+        </div>
+        <div class="plan-body">
+          <p class="plan-desc">Ideal para heridas quirúrgicas recientes que requieren seguimiento sistemático y cuidado profesional continuo.</p>
+          <ul class="plan-features">
+            <li><div class="check">✓</div> Valoración inicial completa</li>
+            <li><div class="check">✓</div> 3 curaciones especializadas / semana</li>
+            <li><div class="check">✓</div> Seguimiento y asesoría por WhatsApp</li>
+            <li><div class="check">✓</div> Educación al paciente y familia</li>
+            <li><div class="check">✓</div> Kit básico de higiene y cuidado</li>
+            <li><div class="check">✓</div> Control de signos vitales</li>
+            <li><div class="check">✓</div> Registro fotográfico de evolución</li>
+            <li><div class="check">✓</div> Historial clínico digital</li>
+          </ul>
+          <a href="#contacto" class="plan-cta">Solicitar Plan Básico</a>
+        </div>
+      </div>
+
+      <!-- PLAN AVANZADO (FEATURED) -->
+      <div class="plan-card featured">
+        <div class="plan-badge">⭐ Más Popular</div>
+        <div class="plan-header">
+          <div class="plan-tier">Plan 02</div>
+          <div class="plan-name">Plan Avanzado SanaCare</div>
+          <div class="plan-price-container">
+            <div class="plan-price">$1.500.000</div>
+            <div class="plan-period">/ mes</div>
+          </div>
+        </div>
+        <div class="plan-body">
+          <p class="plan-desc">Perfecto para heridas crónicas y pacientes que requieren atención continua, soporte digital y manejo interdisciplinario del dolor.</p>
+          <ul class="plan-features">
+            <li><div class="check">✓</div> Todo lo del Plan Básico</li>
+            <li><div class="check">✓</div> Atención virtual y soporte 24/7</li>
+            <li><div class="check">✓</div> Videollamadas de control médico</li>
+            <li><div class="check">✓</div> Visitas domiciliarias programadas</li>
+            <li><div class="check">✓</div> Cambios de apósitos especializados</li>
+            <li><div class="check">✓</div> Plan nutricional básico de apoyo</li>
+            <li><div class="check">✓</div> Control y manejo del dolor</li>
+            <li><div class="check">✓</div> Línea prioritaria de atención</li>
+            <li><div class="check">✓</div> Acceso a VAV (Videoasistencia Virtual)</li>
+          </ul>
+          <a href="#contacto" class="plan-cta">Solicitar Plan Avanzado</a>
+        </div>
+      </div>
+
+      <!-- PLAN PREMIUM -->
+      <div class="plan-card">
+        <div class="plan-header">
+          <div class="plan-tier">Plan 03</div>
+          <div class="plan-name">Plan Premium Integral SanaCare</div>
+          <div class="plan-price-container">
+            <div class="plan-price">$2.500.000</div>
+            <div class="plan-period">/ mes</div>
+          </div>
+        </div>
+        <div class="plan-body">
+          <p class="plan-desc">Acompañamiento integral y multidisciplinario hasta la regeneración total. Para pacientes de alta complejidad o con factores de riesgo.</p>
+          <ul class="plan-features">
+            <li><div class="check">✓</div> Todo lo del Plan Avanzado</li>
+            <li><div class="check">✓</div> Atención médica interdisciplinaria</li>
+            <li><div class="check">✓</div> Curaciones avanzadas bioactivas</li>
+            <li><div class="check">✓</div> Valoración nutricional completa</li>
+            <li><div class="check">✓</div> Atención psicológica básica</li>
+            <li><div class="check">✓</div> Terapias complementarias de apoyo</li>
+            <li><div class="check">✓</div> Transporte domiciliario incluido</li>
+            <li><div class="check">✓</div> Monitoreo semanal completo</li>
+            <li><div class="check">✓</div> Certificados y evolución clínica digital</li>
+          </ul>
+          <a href="#contacto" class="plan-cta">Solicitar Plan Premium</a>
+        </div>
+      </div>
+
+    </div>
+    <!-- Nota consulta inicial -->
+    <div class="fade-in" style="text-align:center; margin-top:32px;">
+      <div style="display:inline-flex; align-items:center; gap:10px; background:rgba(13,92,99,0.07); padding:14px 28px; border-radius:50px; border:1px solid rgba(13,92,99,0.15);">
+        <span style="font-size:1.2rem;">ℹ️</span>
+        <span style="color:var(--teal-dark); font-weight:600; font-size:0.9rem;">Consulta de valoración inicial: <strong>$150.000</strong> — Se cobra de forma independiente al plan seleccionado</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QR SECTION -->
+<section class="qr-section" id="qr">
+  <div class="qr-inner">
+    <div class="fade-in">
+      <span class="section-label" style="color:var(--teal-glow);">Acceso digital</span>
+      <h2 class="qr-title">Escanea y accede<br>a SanaCare al instante</h2>
+      <p class="qr-desc">
+        Comparte esta página fácilmente con familiares, médicos o pacientes. El código QR los lleva directamente a toda la información de nuestros planes, servicios y formas de contacto.
+      </p>
+      <div class="qr-features">
+        <div class="qr-feat"><div class="qr-feat-icon">📱</div> Acceso móvil inmediato</div>
+        <div class="qr-feat"><div class="qr-feat-icon">🔗</div> Comparte con un clic</div>
+        <div class="qr-feat"><div class="qr-feat-icon">💬</div> Contáctanos vía WhatsApp</div>
+      </div>
+    </div>
+    <div class="qr-box fade-in">
+      <div class="qr-box-label">🩹 SanaCare</div>
+      <div id="qrcode"></div>
+      <div class="qr-box-label" style="color:var(--teal-dark);">Escanea para visitarnos</div>
+      <div class="qr-box-sub">Tu herida, nuestro compromiso</div>
+    </div>
+  </div>
+</section>
+
+<!-- CANVAS SECTION -->
+<section class="canvas-section" id="canvas">
+  <div class="section-inner">
+    <div class="fade-in">
+      <span class="section-label">Modelo de negocio</span>
+      <h2 class="section-title">Business Model Canvas<br>SanaCare</h2>
+    </div>
+    <div class="canvas-grid fade-in">
+      <div class="canvas-cell">
+        <h5>🤝 Socios Clave</h5>
+        <ul>
+          <li>Hospitales, clínicas e IPS</li>
+          <li>EPS y medicina prepagada</li>
+          <li>Proveedores apósitos bioactivos</li>
+          <li>Desarrolladores software y app</li>
+          <li>Universidades de enfermería</li>
+        </ul>
+      </div>
+      <div class="canvas-cell span2">
+        <h5>🩹 Actividades Clave</h5>
+        <ul>
+          <li>Valoración y curación especializada</li>
+          <li>Monitoreo remoto digital (app)</li>
+          <li>Seguimiento continuo de cicatrización</li>
+          <li>Educación al paciente y familia</li>
+          <li>Gestión de convenios institucionales</li>
+        </ul>
+      </div>
+      <div class="canvas-cell dark span2">
+        <h5>✨ Propuesta de Valor</h5>
+        <ul>
+          <li>Atención especializada y continua</li>
+          <li>App móvil con análisis de imagen</li>
+          <li>Detección temprana de complicaciones</li>
+          <li>Atención humanizada y personalizada</li>
+          <li>Accesibilidad para movilidad reducida</li>
+        </ul>
+      </div>
+      <div class="canvas-cell">
+        <h5>📱 Relación con Clientes</h5>
+        <ul>
+          <li>Plataforma digital y app móvil</li>
+          <li>Alertas automáticas</li>
+          <li>Atención presencial personalizada</li>
+          <li>Historial clínico digital</li>
+          <li>Educación continua en casa</li>
+        </ul>
+      </div>
+      <div class="canvas-cell navy">
+        <h5>🏥 Segmentos de Clientes</h5>
+        <ul>
+          <li>Pacientes posoperatorios</li>
+          <li>Pacientes con heridas crónicas</li>
+          <li>Usuarios del sistema EPS</li>
+          <li>Medicina prepagada / particulares</li>
+          <li>Población con factores de riesgo</li>
+        </ul>
+      </div>
+      <div class="canvas-cell span2">
+        <h5>👩‍⚕️ Recursos Clave</h5>
+        <ul>
+          <li>Enfermeras especialistas en heridas</li>
+          <li>Consultorio equipado para curación avanzada</li>
+          <li>Plataforma digital + App con análisis de imagen</li>
+          <li>Capital semilla $47.000.000 COP</li>
+        </ul>
+      </div>
+      <div class="canvas-cell span2">
+        <h5>🚶 Canales</h5>
+        <ul>
+          <li>Referenciación institucional de hospitales e IPS</li>
+          <li>App móvil y plataforma digital propia</li>
+          <li>Convenios con EPS y medicina prepagada</li>
+          <li>Marketing digital y redes sociales</li>
+          <li>Atención directa en consultorio</li>
+        </ul>
+      </div>
+      <div class="canvas-cell" style="border-top:3px solid var(--teal-dark);">
+        <h5>💰 Estructura de Costos</h5>
+        <ul>
+          <li>Adecuación consultorio: $8.000.000</li>
+          <li>Equipos e insumos: $6.500.000</li>
+          <li>Terapia PICO™: $4.000.000</li>
+          <li>Plataforma digital + App: $12.000.000</li>
+          <li>Nómina primer trimestre: $14.600.000</li>
+          <li><strong>Total: $52.600.000 COP</strong></li>
+        </ul>
+      </div>
+      <div class="canvas-cell dark" style="grid-column: span 4; border-top:3px solid var(--teal-glow);">
+        <h5>📈 Fuente de Ingresos</h5>
+        <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:16px;">
+          <div>
+            <strong>Plan Básico</strong><br>$700.000 / semana
+          </div>
+          <div>
+            <strong>Plan Avanzado</strong><br>$1.500.000 / mes
+          </div>
+          <div>
+            <strong>Plan Premium Integral</strong><br>$2.500.000 / mes
+          </div>
+        </div>
+        <div style="margin-top:12px; font-size:0.78rem; opacity:0.8;">
+          + Consulta inicial $150.000 &nbsp;|&nbsp; Facturación EPS (tarifario SOAT) &nbsp;|&nbsp; Venta de insumos especializados &nbsp;|&nbsp; Medicina prepagada (según contrato)
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contact" id="contacto">
+  <div class="section-inner">
+    <div class="fade-in">
+      <span class="section-label">Contáctanos</span>
+      <h2 class="section-title">Empieza tu proceso<br>de recuperación hoy</h2>
+      <p class="section-subtitle">Nuestro equipo especializado está listo para acompañarte en cada paso de tu recuperación.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info fade-in">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Ubicación</h4>
+            <p>Suroccidente colombiano<br>Consultorio disponible para atención presencial</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Teléfono / WhatsApp</h4>
+            <p>Línea prioritaria de atención<br>Disponible 24/7 para urgencias</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <h4>Correo electrónico</h4>
+            <p>atención@sanacare.com.co<br>Respuesta en menos de 24 horas</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <h4>Horario de atención</h4>
+            <p>Lunes a Sábado: 7:00 am – 6:00 pm<br>Emergencias: 24/7 vía app y WhatsApp</p>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form fade-in">
+        <div class="form-title">Solicita información</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre completo</label>
+            <input type="text" placeholder="Tu nombre">
+          </div>
+          <div class="form-group">
+            <label>Teléfono / WhatsApp</label>
+            <input type="tel" placeholder="3XX XXX XXXX">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Correo electrónico</label>
+          <input type="email" placeholder="tu@correo.com">
+        </div>
+        <div class="form-group">
+          <label>Plan de interés</label>
+          <select>
+            <option value="">Selecciona un plan</option>
+            <option>Plan Básico SanaCare — $700.000/semana</option>
+            <option>Plan Avanzado SanaCare — $1.500.000/mes</option>
+            <option>Plan Premium Integral SanaCare — $2.500.000/mes</option>
+            <option>Consulta de valoración inicial — $150.000</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mensaje (opcional)</label>
+          <textarea placeholder="Cuéntanos sobre tu situación..."></textarea>
+        </div>
+        <button class="form-submit">🩹 Solicitar Información Ahora</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">Sana<span>Care</span></div>
+      <p class="footer-desc">Clínica especializada en el cuidado y seguimiento de heridas quirúrgicas y crónicas. Tu recuperación es nuestra misión.</p>
+      <p style="font-size:0.82rem; opacity:0.5;">Estudiantes del Programa de Enfermería<br>Fundación Universitaria del Área Andina • 2026</p>
+    </div>
+    <div class="footer-col">
+      <h4>Servicios</h4>
+      <ul>
+        <li><a href="#">Curaciones avanzadas</a></li>
+        <li><a href="#">Monitoreo digital</a></li>
+        <li><a href="#">Visitas domiciliarias</a></li>
+        <li><a href="#">Atención virtual 24/7</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Planes</h4>
+      <ul>
+        <li><a href="#planes">Plan Básico</a></li>
+        <li><a href="#planes">Plan Avanzado</a></li>
+        <li><a href="#planes">Plan Premium</a></li>
+        <li><a href="#planes">Consulta inicial</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Información</h4>
+      <ul>
+        <li><a href="#nosotros">Misión y Visión</a></li>
+        <li><a href="#canvas">Modelo de Negocio</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#qr">Código QR</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 SanaCare — Tu herida, nuestro compromiso</span>
+    <span style="color:rgba(255,255,255,0.4);">Diseñado con ❤️ para el cuidado de heridas</span>
+  </div>
+</footer>
+
+<!-- WhatsApp Sticky -->
+<a href="https://wa.me/573150588966?text=Hola,%20me%20interesa%20información%20sobre%20los%20planes%20de%20SanaCare" target="_blank" class="wa-btn" title="Contáctanos por WhatsApp">💬</a>
+
+<script>
+// ─── QR CODE ───
+window.addEventListener('load', function() {
+  const pageURL = "https://ingridpaolasinisterra-cmyk.github.io/sanacare";
+  new QRCode(document.getElementById("qrcode"), {
+    text: pageURL,
+    width: 180,
+    height: 180,
+    colorDark: "#0d5c63",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.H
+  });
+});
+
+// ─── SCROLL FADE ───
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(el => {
+    if (el.isIntersecting) {
+      el.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ─── FORM SUBMIT ───
+document.querySelector('.form-submit').addEventListener('click', function() {
+  const name = document.querySelector('input[placeholder="Tu nombre"]').value.trim();
+  const phone = document.querySelector('input[placeholder="3XX XXX XXXX"]').value.trim();
+  const plan = document.querySelector('select').value;
+  const msg = document.querySelector('textarea').value.trim();
+
+  if (!name || !phone) {
+    alert('Por favor completa los campos de nombre y teléfono.');
+    return;
+  }
+
+  const planText = plan ? plan : 'No especificado';
+  const msgText = msg ? msg : 'Sin mensaje adicional';
+
+  const waText = encodeURIComponent(
+    `¡Hola SanaCare! 👋🩹\n\n` +
+    `Mi nombre es *${name}*\n` +
+    `📞 Teléfono: ${phone}\n` +
+    `📋 Plan de interés: ${planText}\n` +
+    `💬 Mensaje: ${msgText}\n\n` +
+    `Me gustaría recibir más información.`
+  );
+
+  window.open(`https://wa.me/573150588966?text=${waText}`, '_blank');
+
+  this.textContent = '✅ ¡Redirigiendo a WhatsApp…';
+  this.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+  setTimeout(() => {
+    this.textContent = '🩹 Solicitar Información Ahora';
+    this.style.background = '';
+  }, 4000);
+});
+</script>
+</body>
+</html>
